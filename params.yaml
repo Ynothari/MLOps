@@ -1,0 +1,45 @@
+data:
+  raw_path: data/raw/train.csv
+  processed_dir: data/processed/
+  test_size: 0.2
+  random_state: 42
+  synthetic:
+    n_samples: 5000
+    n_features: 20
+    n_informative: 10
+
+preprocessing:
+  numeric_impute_strategy: median
+  categorical_impute_strategy: most_frequent
+  preprocessor_path: models/preprocessor.pkl
+
+training:
+  experiment_name: churn_prediction
+  run_manifest_path: artifacts/run_manifest.json
+  models:
+    random_forest:
+      n_estimators: 100
+      max_depth: 10
+    logistic_regression:
+      C: 1.0
+      max_iter: 1000
+    xgboost:
+      n_estimators: 100
+      learning_rate: 0.1
+      max_depth: 6
+
+evaluation:
+  champion_model_name: churn_champion
+  metric: f1
+
+serving:
+  host: 0.0.0.0
+  port: 8000
+  db_path: data/prediction_logs.db
+
+drift:
+  threshold: 0.3
+  report_path: reports/drift_report.html
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000

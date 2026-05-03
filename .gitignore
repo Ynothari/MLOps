@@ -1,0 +1,33 @@
+.python-version
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.venv/
+venv/
+env/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Runtime artifacts
+mlruns/
+mlflow.db
+reports/*.html
+data/processed/
+models/*.pkl
+data/prediction_logs.db
+run_ids.txt
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/extensions.json
